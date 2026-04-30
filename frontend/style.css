@@ -1,0 +1,347 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* VARIABLES */
+:root {
+    --primary: #7c3aed;
+    --secondary: #6366f1;
+    --accent: #22c55e;
+    --danger: #ef4444;
+
+    --bg: #0f172a;
+    --card: rgba(255, 255, 255, 0.08);
+    --glass: rgba(255, 255, 255, 0.1);
+
+    --text: #f1f5f9;
+    --subtext: #94a3b8;
+}
+
+/* LIGHT MODE */
+body.light-mode {
+    --bg: #eef2ff;
+    --card: rgba(255, 255, 255, 0.6);
+    --text: #0f172a;
+    --subtext: #64748b;
+}
+
+/* BODY */
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top, #1e293b, #020617);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* APP */
+.app-container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 30px;
+    margin-bottom: 25px;
+
+    background: linear-gradient(135deg, #7c3aed, #6366f1);
+    border-radius: 20px;
+
+    box-shadow: 0 10px 40px rgba(124,58,237,0.4);
+}
+
+/* HEADER RIGHT */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-right button {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: none;
+
+    background: rgba(255,255,255,0.15);
+    color: white;
+
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.header-right button:hover {
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-2px);
+}
+
+/* STATS GRID */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+/* CARDS */
+.stat-card, .card {
+    background: var(--card);
+    backdrop-filter: blur(25px);
+
+    border-radius: 18px;
+    padding: 20px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.stat-card:hover, .card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 50px rgba(124,58,237,0.3);
+}
+
+/* STAT TEXT */
+.stat-card {
+    text-align: center;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* GRID */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 18px;
+}
+
+.full-width {
+    grid-column: span 3;
+}
+
+/* INPUT GROUP */
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.input-group input {
+    flex: 1;
+    height: 45px;
+    padding: 0 14px;
+
+    border-radius: 12px;
+    border: none;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+
+    backdrop-filter: blur(10px);
+}
+
+.input-group input::placeholder {
+    color: #94a3b8;
+}
+
+.input-group input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--secondary);
+}
+
+/* ADD BUTTON */
+.input-group button {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 12px;
+    border: none;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.input-group button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(124,58,237,0.5);
+}
+
+/* LIST */
+.list {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+/* SCROLLBAR */
+.list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.list::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+/* TASK & HABIT ITEM */
+.task-item, .habit-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px;
+    margin-bottom: 8px;
+
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+
+    transition: 0.3s;
+}
+
+.task-item:hover, .habit-item:hover {
+    transform: translateX(6px);
+    background: rgba(124,58,237,0.2);
+}
+
+/* TEXT */
+.task-item span,
+.habit-item span {
+    flex: 1;
+    font-size: 14px;
+}
+
+/* COMPLETED */
+.task-item.completed {
+    opacity: 0.4;
+    text-decoration: line-through;
+}
+
+/* ACTION BUTTONS */
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.actions button {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+/* TOGGLE */
+.btn-toggle {
+    background: var(--accent);
+    color: white;
+}
+
+/* DELETE */
+.btn-delete {
+    background: var(--danger);
+    color: white;
+}
+
+.actions button:hover {
+    transform: scale(1.1);
+}
+
+/* SESSION LIST */
+#sessionList li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+}
+
+/* PROGRESS BAR */
+.progress-container {
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+    transition: width 0.4s ease;
+}
+
+/* AI CARD */
+#aiInsight {
+    font-size: 14px;
+    color: var(--subtext);
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+}
+/* DARK THEME (default) */
+body.dark-theme {
+    background: #0f172a;
+    color: white;
+}
+
+/* LIGHT THEME */
+body.light-theme {
+    background: #f5f7fb;
+    color: #111;
+}
+
+/* cards */
+.dark-theme .card {
+    background: rgba(255,255,255,0.08);
+}
+
+.light-theme .card {
+    background: white;
+    color: #111;
+}
+
+/* buttons */
+.dark-theme button {
+    background: #6366f1;
+    color: white;
+}
+
+.light-theme button {
+    background: #4f46e5;
+    color: white;
+}
